@@ -900,6 +900,7 @@ if __name__ == '__main__':
     argparser.add_argument('--postop', action='store_true', help='Use dataset consisting of clinical features available pre and post operation')
     argparser.add_argument('--radiomics', action='store_true', help='Use dataset consisting of extracted radiomic features')
     argparser.add_argument('--images', action='store_true', help='Use dataset consisting of image data')
+    argparser.add_argument('--pathology', action='store_true', help='Use pathology modality')
     argparser.add_argument('--classification', action='store_true', help='Binary classificiation for Survival & DM')
     argparser.add_argument('--survival', action='store_true', help='Time to Event model for survival & DM')
     argparser.add_argument('--segmentation', action='store_true', help='Perform tumor segmentation')
@@ -948,8 +949,7 @@ if __name__ == '__main__':
 
     assert not all([args.classification, args.survival, args.segmentation]), 'Can only specify one of --classification , --survival , or --segmentation'
     assert any([args.classification, args.survival, args.segmentation]), 'Must specify one of --classification , --survival , or --segmentation'
-    assert any([args.train, args.test, args.inference]), 'Must specify atleast one of --train, --test, --inference'
-
+    assert args.inference or args.classification or args.survival, 'Must specify a task such as --classification, --survival, or use --inference'
     configparser = Parser(args.config)
     config = configparser.parseConfig()
 
